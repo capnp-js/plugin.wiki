@@ -18,6 +18,7 @@ const root = arena.getRoot();
 
 if (root !== null) {
   // Since `createBytes` initialized the first 8 bytes from `bytes[0]` as zero, this block remains unexecuted.
+
   const ss = root.getAs(SomeStruct);
   // Do some stuff with `ss`.
 }
