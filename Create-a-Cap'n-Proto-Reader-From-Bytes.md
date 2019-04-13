@@ -3,7 +3,6 @@ There's a `segmentize` function at [@capnp-js/memory/segmentize](https://github.
 ```js
 import { Reader } from "@capnp-js/reader-arena";
 import { segmentize } from "@capnp-js/memory";
-import { nonnull } from "@capnp-js/nullary";
 import { create as createBytes } from "@capnp-js/bytes";
 
 import { SomeStruct } from "./path/to/my/schema.capnp-r";
