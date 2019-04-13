@@ -1,0 +1,24 @@
+There's a `segmentize` function at [@capnp-js/memory/segmentize](https://github.com/capnp-js/memory/blob/master/src/segmentize.js) to convert `$ReadOnlyArray<BytesB>` to `ReadOnlyArray<SegmentB>`, which arena construction methods will accept. Borrowing heavily from the [plugin's asynchronous read from stdin](https://github.com/capnp-js/plugin/blob/master/src/bin/flow.js), a typical use case for reading from such an arena looks like the following:
+
+```js
+import { Reader } from "@capnp-js/reader-arena";
+import { segmentize } from "@capnp-js/memory";
+import { nonnull } from "@capnp-js/nullary";
+import { create as createBytes } from "@capnp-js/bytes";
+
+import { SomeStruct } from "./path/to/my/schema.capnp-r";
+
+const bytes = [ createBytes(16), createBytes(24) ];
+// Populate `bytes`.
+// Typically `bytes` is obtained by reading from a network API or a file system API.
+// See the aforementioned plugin code for an example of obtaining `bytes` from stdin.
+
+const segments = bytes.map(segmentize);
+const arena = Reader.limited(segments, 1<<26, 64);
+const root = arena.getRoot();
+
+if (root !== null) {
+  const ss = root.getAs(SomeStruct);
+  // Do some stuff with `ss`.
+}
+```
