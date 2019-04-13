@@ -17,7 +17,8 @@ const arena = Reader.limited(segments, 1<<26, 64);
 const root = arena.getRoot();
 
 if (root !== null) {
-  // Since `createBytes` initialized the first 8 bytes from `bytes[0]` as zero, this block remains unexecuted.
+  // The first 8 bytes from `bytes[0]` were intialized to zero by `createBytes`.
+  // This block, therefore, remains unexecuted.
 
   const ss = root.getAs(SomeStruct);
   // Do some stuff with `ss`.
